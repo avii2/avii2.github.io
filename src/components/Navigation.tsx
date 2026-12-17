@@ -5,9 +5,8 @@ import { content } from '../content.ts'
 const { nav, person, ui } = content
 
 export default function Navigation() {
-  const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('')
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(true)
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const menuLinks = useRef<HTMLUListElement>(null)
@@ -17,13 +16,12 @@ export default function Navigation() {
   }, [open])
 
   useEffect(() => {
-    setDark(document.documentElement.dataset.theme === 'dark')
+    setDark(document.documentElement.dataset.theme !== 'light')
     const sections = nav.map(({ id }) => document.getElementById(id))
     let frame: number | undefined
 
     function update() {
       frame = undefined
-      setScrolled(window.scrollY > 12)
       let index = -1
       sections.forEach((section, position) => {
         if (section && section.getBoundingClientRect().top <= 162) index = position
@@ -50,19 +48,22 @@ export default function Navigation() {
     const next = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
     setDark(next === 'dark')
-    try { localStorage.setItem('portfolio-theme', next) } catch { /* Storage is optional. */ }
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#090a0c' : '#faf9f7')
+    try { sessionStorage.setItem('portfolio-theme', next) } catch { /* Storage is optional. */ }
   }
 
   return (
-    <header className="site-header" onKeyDown={(event) => {
+    <header className="site-header" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+    }} onKeyDown={(event) => {
       if (event.key === 'Escape' && open) {
         setOpen(false)
         menuButton.current?.focus()
       }
     }}>
-      <nav className="nav-pill" aria-label={ui.navigation} data-scrolled={scrolled}>
-        <a className="nav-portrait" href="#top" aria-label={ui.home} onClick={() => setOpen(false)}>
-          <img src={person.portrait} alt="" width="44" height="44" />
+      <nav className="nav-bar" aria-label={ui.navigation}>
+        <a className="brand" href="#top" aria-label={ui.home} onClick={() => setOpen(false)}>
+          <img src={person.logo} width="56" height="56" alt="" />
         </a>
         <ul ref={menuLinks} className="nav-links" id="nav-links" data-open={open}>
           {nav.map(({ label, id }) => (
@@ -73,7 +74,7 @@ export default function Navigation() {
           <button className="theme-button" type="button" aria-label={dark ? ui.themeLight : ui.themeDark} onClick={toggleTheme}>
             {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
-          <a className="nav-resume" href={person.resume} download><Download size={17} aria-hidden="true" />{ui.resume}</a>
+          <a className="nav-resume" href={person.resume} download>{ui.resume}<Download size={16} aria-hidden="true" /></a>
           <button ref={menuButton} className="menu-button" type="button" aria-controls="nav-links" aria-expanded={open}
             aria-label={open ? ui.menuClose : ui.menuOpen} onClick={() => setOpen(!open)}>
             {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}

@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { content } from './src/content.ts'
-import { renderAgentSummary, renderHead } from './src/metadata.ts'
+import { discoveryFiles, renderHead } from './src/metadata.ts'
 
 export default defineConfig({
   plugins: [
@@ -11,10 +11,12 @@ export default defineConfig({
     {
       name: 'portfolio-content',
       configureServer(server) {
-        server.middlewares.use('/llms.txt', (_request, response) => {
-          response.setHeader('Content-Type', 'text/plain; charset=utf-8')
-          response.end(renderAgentSummary(content))
-        })
+        for (const file of discoveryFiles(content)) {
+          server.middlewares.use('/' + file.path, (_request, response) => {
+            response.setHeader('Content-Type', file.type + '; charset=utf-8')
+            response.end(file.body)
+          })
+        }
       },
       transformIndexHtml: {
         order: 'pre',
