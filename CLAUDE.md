@@ -8,7 +8,7 @@
 - Location: Jodhpur, India
 - Contact: anilkumarbarupal.01@gmail.com | +91 9783039318
 - LinkedIn: linkedin.com/in/anilkbarupal
-- Live site: https://anilkb.surge.sh/
+- Live site: https://avii2.github.io/ (GitHub Pages; also https://anilkb.surge.sh/)
 - Tone: confident working professional, NOT "student" / "aspiring" / "learning" framing —
   portfolio currently reflects college days and needs a full tone shift
 
@@ -16,7 +16,7 @@
 <!-- Run /init or let Claude inspect the repo to auto-fill this; update once confirmed -->
 - Framework: [fill in — React / Next.js / plain HTML-CSS-JS]
 - Styling: [fill in — Tailwind / CSS Modules / plain CSS]
-- Deployment: Surge (surge.sh)
+- Deployment: GitHub Pages via GitHub Actions (push to main); Surge kept as a mirror
 
 ## Project Structure
 <!-- Update after Claude explores the repo -->

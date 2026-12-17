@@ -39,7 +39,7 @@ Set `PORTFOLIO_CHROME` to the path of an installed Chrome binary to use it with 
 
 ## Deployment
 
-The canonical origin is `https://anilkbarupal.in`. Serve the contents of `dist/` at the site root. The build and development server generate `robots.txt`, `sitemap.xml` and `llms.txt` from the same content. Set `seo.url` in [src/content.ts](src/content.ts) before building if the origin changes. After deployment, verify the domain in Google Search Console and submit `https://anilkbarupal.in/sitemap.xml`.
+The canonical origin is `https://avii2.github.io`, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. The build and development server generate `robots.txt`, `sitemap.xml` and `llms.txt` from the same content. Set `seo.url` in [src/content.ts](src/content.ts) before building if the origin changes. After deployment, verify the domain in Google Search Console and submit `https://avii2.github.io/sitemap.xml`.
 
 The case studies describe Anil’s work and project measurements. The AURIS waveform is illustrative.
 

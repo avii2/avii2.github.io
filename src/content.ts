@@ -198,7 +198,7 @@ export const content = {
     ],
   },
   seo: {
-    url: 'https://anilkbarupal.in',
+    url: 'https://avii2.github.io',
     title: 'Anil Kumar | Agentic AI & ML Engineer in Pune | ComplyNinjaz',
     description: 'Anil Kumar is an AI/ML engineer in Pune and product lead for ComplyNinjaz at SecNinjaz. Explore enterprise GRC, sovereign AI and applied machine learning.',
     image: '/media/og-anil.jpg',
